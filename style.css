@@ -693,22 +693,23 @@ footer { text-align: center; color: var(--muted); padding: 32px; border-top: 1px
   }
 }
 
-/* 1. โหลดฟอนต์ตัวธรรมดา (Regular) */
+/* 1. โหลดฟอนต์ตัวธรรมดา (แก้ .otf เป็น .OTF ตัวพิมพ์ใหญ่) */
 @font-face {
   font-family: "F1Regular";
-  src: url("FORMULA1 DISPLAY-REGULAR.otf") format("opentype");
+  src: url("FORMULA1 DISPLAY-REGULAR.OTF") format("opentype");
   font-weight: normal;
   font-style: normal;
 }
 
-/* 2. โหลดฟอนต์ตัวหนาพิเศษสำหรับหัวข้อ (Black) */
-/* 2. โหลดฟอนต์ตัวหนาพิเศษสำหรับหัวข้อ (แก้ให้มีขีดกลางตรงกับชื่อไฟล์จริง) */
+/* 2. โหลดฟอนต์ตัวหนาพิเศษสำหรับหัวข้อ (แก้ .ttf เป็น .TTF ตัวพิมพ์ใหญ่) */
 @font-face {
   font-family: "F1Black";
-  src: url("FORMULA1-DISPLAY-BLACK.ttf") format("truetype");
+  src: url("FORMULA1-DISPLAY-BLACK.TTF") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
+
+
 
 /* 3. ใช้ตัวหนา (F1Black) เฉพาะหัวข้อใหญ่ และปรับระยะบรรทัดไม่ให้ล้นกรอบ */
 .FORMULA1-DISPLAY-BLACK,
@@ -741,7 +742,7 @@ h1, h2 {
 /* 6. คืนค่าฟอนต์ลายเซ็น Northwell ให้กับชื่อต้นนักขับในหน้าโปรไฟล์ */
 @font-face {
   font-family: "Northwell";
-  src: url("Northwell-Alt.ttf") format("opentype");
+  src: url("Northwell-Alt.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
