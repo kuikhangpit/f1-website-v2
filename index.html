@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คุยข้างพิต | Formula 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <!-- ===== แถบเมนู (เลื่อนแล้วไม่หาย) ===== -->
+  <header class="topbar">
+    <nav class="menu">
+      <a href="#schedule">ตารางแข่ง 2027</a>
+      <a href="#results">ผลการแข่งขัน</a>
+      <a href="#standings">อันดับคะแนน</a>
+      <a href="#drivers">นักขับ</a>
+      <a href="#teams">ทีม</a>
+    </nav>
+
+    <div class="right">
+      <div class="clock-box">
+        <svg class="clock" id="trackClock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div>
+          <span class="label">Track Time</span>
+          <span class="time" id="trackTime">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="clock-box">
+        <svg class="clock" id="myClock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div>
+          <span class="label">My Time</span>
+          <span class="time" id="myTime">--:--:--</span>
+        </div>
+      </div>
+
+      <a href="#" class="logo"><img src="logo.png" alt="คุยข้างพิต"></a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ตารางแข่ง: ก๊อป <tr> เพิ่มได้เลย ===== -->
+    <section id="schedule">
+      <h2>ตารางแข่ง 2027</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>สนามที่</th><th>รายการ</th><th>สนาม</th><th>วันที่</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>3</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== นักขับ: ก๊อป <article> เพิ่มได้เลย ===== -->
+    <section id="drivers">
+      <h1>นักขับ <span class="FORMULA1-DISPLAY-BLACK">F1 2027</span></h1>
+     <p class="sub f1-regular">รายชื่อนักขับ Formula 1 ฤดูกาล 2027</p>
+      <div class="drivers">
+
+        <!-- ===== Mercedes ===== -->
+        <article class="driver" style="--team: #00a18c">
+          <h3 class="f1-regular">George <strong class="FORMULA1-DISPLAY-BLACK">Russell</strong></h3>
+          <p class="team f1-regular">Mercedes</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">63</span>
+          <span class="nation flag gb" role="img" aria-label="สหราชอาณาจักร" title="สหราชอาณาจักร"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/georus01/2026mercedesgeorus01right.webp" alt="George Russell"></div>
+        </article>
+        <article class="driver" style="--team: #00a18c">
+          <h3 class="f1-regular">Kimi <strong class="FORMULA1-DISPLAY-BLACK">Antonelli</strong></h3>
+          <p class="team f1-regular">Mercedes</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">12</span>
+          <span class="nation flag it" role="img" aria-label="อิตาลี" title="อิตาลี"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp" alt="Kimi Antonelli"></div>
+        </article>
+
+        <!-- ===== Ferrari ===== -->
+        <article class="driver" style="--team: #d5002b">
+          <h3 class="f1-regular">Charles <strong class="FORMULA1-DISPLAY-BLACK">Leclerc</strong></h3>
+          <p class="team f1-regular">Ferrari</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">16</span>
+          <span class="nation flag mc" role="img" aria-label="โมนาโก" title="โมนาโก"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/chalec01/2026ferrarichalec01right.webp" alt="Charles Leclerc"></div>
+        </article>
+        <article class="driver" style="--team: #d5002b">
+          <h3 class="f1-regular">Lewis <strong class="FORMULA1-DISPLAY-BLACK">Hamilton</strong></h3>
+          <p class="team f1-regular">Ferrari</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">44</span>
+          <span class="nation flag gb" role="img" aria-label="สหราชอาณาจักร" title="สหราชอาณาจักร"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/lewham01/2026ferrarilewham01right.webp" alt="Lewis Hamilton"></div>
+        </article>
+
+        <!-- ===== McLaren ===== -->
+        <article class="driver" style="--team: #e86f00">
+          <h3 class="f1-regular">Lando <strong class="FORMULA1-DISPLAY-BLACK">Norris</strong></h3>
+          <p class="team f1-regular">McLaren</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">4</span>
+          <span class="nation flag gb" role="img" aria-label="สหราชอาณาจักร" title="สหราชอาณาจักร"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/lannor01/2026mclarenlannor01right.webp" alt="Lando Norris"></div>
+        </article>
+        <article class="driver" style="--team: #e86f00">
+          <h3 class="f1-regular">Oscar <strong class="FORMULA1-DISPLAY-BLACK">Piastri</strong></h3>
+          <p class="team f1-regular">McLaren</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">81</span>
+          <span class="nation flag au" role="img" aria-label="ออสเตรเลีย" title="ออสเตรเลีย"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/oscpia01/2026mclarenoscpia01right.webp" alt="Oscar Piastri"></div>
+        </article>
+
+        <!-- ===== Red Bull ===== -->
+        <article class="driver" style="--team: #1e41b8">
+          <h3 class="f1-regular">Max <strong class="FORMULA1-DISPLAY-BLACK">Verstappen</strong></h3>
+          <p class="team f1-regular">Red Bull</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">3</span>
+          <span class="nation flag nl" role="img" aria-label="เนเธอร์แลนด์" title="เนเธอร์แลนด์"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp" alt="Max Verstappen"></div>
+        </article>
+        <article class="driver" style="--team: #1e41b8">
+          <h3 class="f1-regular">Isack <strong class="FORMULA1-DISPLAY-BLACK">Hadjar</strong></h3>
+          <p class="team f1-regular">Red Bull</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">6</span>
+          <span class="nation flag fr" role="img" aria-label="ฝรั่งเศส" title="ฝรั่งเศส"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/isahad01/2026redbullracingisahad01right.webp" alt="Isack Hadjar"></div>
+        </article>
+
+        <!-- ===== Racing Bulls ===== -->
+        <article class="driver" style="--team: #4a6ee0">
+          <h3 class="f1-regular">Liam <strong class="FORMULA1-DISPLAY-BLACK">Lawson</strong></h3>
+          <p class="team f1-regular">Racing Bulls</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">30</span>
+          <span class="nation flag nz" role="img" aria-label="นิวซีแลนด์" title="นิวซีแลนด์"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000000/common/f1/2026/racingbulls/lialaw01/2026racingbullslialaw01right.webp" alt="Liam Lawson"></div>
+        </article>
+        <article class="driver" style="--team: #4a6ee0">
+          <h3 class="f1-regular">Arvid <strong class="FORMULA1-DISPLAY-BLACK">Lindblad</strong></h3>
+          <p class="team f1-regular">Racing Bulls</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">41</span>
+          <span class="nation flag gb" role="img" aria-label="สหราชอาณาจักร" title="สหราชอาณาจักร"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp" alt="Arvid Lindblad"></div>
+        </article>
+
+        <!-- ===== Alpine ===== -->
+        <article class="driver" style="--team: #0a86c9">
+          <h3 class="f1-regular">Pierre <strong class="FORMULA1-DISPLAY-BLACK">Gasly</strong></h3>
+          <p class="team f1-regular">Alpine</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">10</span>
+          <span class="nation flag fr" role="img" aria-label="ฝรั่งเศส" title="ฝรั่งเศส"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/piegas01/2026alpinepiegas01right.webp" alt="Pierre Gasly"></div>
+        </article>
+        <article class="driver" style="--team: #0a86c9">
+          <h3 class="f1-regular">Franco <strong class="FORMULA1-DISPLAY-BLACK">Colapinto</strong></h3>
+          <p class="team f1-regular">Alpine</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">43</span>
+          <span class="nation flag ar" role="img" aria-label="อาร์เจนตินา" title="อาร์เจนตินา"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/fracol01/2026alpinefracol01right.webp" alt="Franco Colapinto"></div>
+        </article>
+
+        <!-- ===== Haas ===== -->
+        <article class="driver" style="--team: #7a828c">
+          <h3 class="f1-regular">Oliver <strong class="FORMULA1-DISPLAY-BLACK">Bearman</strong></h3>
+          <p class="team f1-regular">Haas</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">87</span>
+          <span class="nation flag gb" role="img" aria-label="สหราชอาณาจักร" title="สหราชอาณาจักร"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/olibea01/2026haasf1teamolibea01right.webp" alt="Oliver Bearman"></div>
+        </article>
+        <article class="driver" style="--team: #7a828c">
+          <h3 class="f1-regular">Rafael <strong class="FORMULA1-DISPLAY-BLACK">Câmara</strong></h3>
+          <p class="team f1-regular">Haas</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">50</span>
+          <span class="nation flag br" role="img" aria-label="บราซิล" title="บราซิล"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/rafcam01/2026haasf1teamrafcam01right.webp" alt="Rafael Câmara"></div>
+        </article>
+
+        <!-- ===== Audi ===== -->
+        <article class="driver" style="--team: #b3391b">
+          <h3 class="f1-regular">Nico <strong class="FORMULA1-DISPLAY-BLACK">Hulkenberg</strong></h3>
+          <p class="team f1-regular">Audi</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">27</span>
+          <span class="nation flag de" role="img" aria-label="เยอรมนี" title="เยอรมนี"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/nichul01/2026audinichul01right.webp" alt="Nico Hülkenberg"></div>
+        </article>
+        <article class="driver" style="--team: #b3391b">
+          <h3 class="f1-regular">Gabriel <strong class="FORMULA1-DISPLAY-BLACK">Bortoleto</strong></h3>
+          <p class="team f1-regular">Audi</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">5</span>
+          <span class="nation flag br" role="img" aria-label="บราซิล" title="บราซิล"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/gabbor01/2026audigabbor01right.webp" alt="Gabriel Bortoleto"></div>
+        </article>
+
+        <!-- ===== Williams ===== -->
+        <article class="driver" style="--team: #1868db">
+          <h3 class="f1-regular">Carlos <strong class="FORMULA1-DISPLAY-BLACK">Sainz</strong></h3>
+          <p class="team f1-regular">Williams</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">55</span>
+          <span class="nation flag es" role="img" aria-label="สเปน" title="สเปน"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/williams/carsai01/2026williamscarsai01right.webp" alt="Carlos Sainz"></div>
+        </article>
+        <article class="driver" style="--team: #1868db">
+          <h3 class="f1-regular">Alexander <strong class="FORMULA1-DISPLAY-BLACK">Albon</strong></h3>
+          <p class="team f1-regular">Williams</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">23</span>
+          <span class="nation flag th" role="img" aria-label="ไทย" title="ไทย"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/williams/alealb01/2026williamsalealb01right.webp" alt="Alex Albon"></div>
+        </article>
+
+        <!-- ===== Aston Martin ===== -->
+        <article class="driver" style="--team: #00705f">
+          <h3 class="f1-regular">Fernando <strong class="FORMULA1-DISPLAY-BLACK">Alonso</strong></h3>
+          <p class="team f1-regular">Aston Martin</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">14</span>
+          <span class="nation flag es" role="img" aria-label="สเปน" title="สเปน"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/astonmartin/feralo01/2026astonmartinferalo01right.webp" alt="Fernando Alonso"></div>
+        </article>
+        <article class="driver" style="--team: #00705f">
+          <h3 class="f1-regular">Lance <strong class="FORMULA1-DISPLAY-BLACK">Stroll</strong></h3>
+          <p class="team f1-regular">Aston Martin</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">18</span>
+          <span class="nation flag ca" role="img" aria-label="แคนาดา" title="แคนาดา"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/astonmartin/lanstr01/2026astonmartinlanstr01right.webp" alt="Lance Stroll"></div>
+        </article>
+
+        <!-- ===== Cadillac ===== -->
+        <article class="driver" style="--team: #4d525c">
+          <h3 class="f1-regular">Sergio <strong class="FORMULA1-DISPLAY-BLACK">Pérez</strong></h3>
+          <p class="team f1-regular">Cadillac</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">11</span>
+          <span class="nation flag mx" role="img" aria-label="เม็กซิโก" title="เม็กซิโก"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/cadillac/serper01/2026cadillacserper01right.webp" alt="Sergio Pérez"></div>
+        </article>
+        <article class="driver" style="--team: #4d525c">
+          <h3 class="f1-regular">Valtteri <strong class="FORMULA1-DISPLAY-BLACK">Bottas</strong></h3>
+          <p class="team f1-regular">Cadillac</p>
+          <span class="number FORMULA1-DISPLAY-BLACK">77</span>
+          <span class="nation flag fi" role="img" aria-label="ฟินแลนด์" title="ฟินแลนด์"></span>
+          <div class="portrait"><img src="https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/cadillac/valbot01/2026cadillacvalbot01right.webp" alt="Valtteri Bottas"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="standings">
+      <h2>อันดับคะแนน</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>อันดับ</th><th>นักขับ</th><th>ทีม</th><th>คะแนน</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>3</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ทีม ===== -->
+        <section id="teams">
+      <h2>ทีม</h2>
+      <div class="teams-grid" id="teamsGrid"></div>
+    </section>
+
+
+    <!-- ===== ผลการแข่งขัน ===== -->
+    <section id="results">
+      <h2>ผลการแข่งขัน</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>อันดับ</th><th>นักขับ</th><th>ทีม</th><th>เวลา</th><th>คะแนน</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>P2</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>P3</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <p>เว็บไซต์นี้เป็นเว็บไซต์ที่ไม่เป็นทางการ และไม่มีส่วนเกี่ยวข้องกับ Formula 1®, Formula One Management หรือ Formula One World Championship™ ทั้งสิ้น เครื่องหมายการค้า F1®, FORMULA 1®, FORMULA ONE® และโลโก้ที่เกี่ยวข้องทั้งหมด เป็นเครื่องหมายการค้าของบริษัท Formula One Licensing B.V.</p>
+  <p>สื่อทั้งหมด (รูปภาพ เสียง และวิดีโอ) ของนักแข่ง ทีมแข่ง และรายการแข่งขัน เป็นทรัพย์สินของเจ้าของสิทธิ์นั้นๆ และนำมาใช้เพื่อวัตถุประสงค์ในการให้ข้อมูลเท่านั้น</p>
+  
+  <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0;">
+
+  <p>This website is unofficial and not affiliated with Formula 1®, Formula One Management, or the Formula One World Championship™. F1®, FORMULA 1®, FORMULA ONE®, and related logos are trademarks of Formula One Licensing B.V.</p>
+  <p>All media (images, audio, video) of drivers, teams, and events are the property of their respective owners. Used for informational purposes only.</p>
+</footer>
+
+
+  <script>
+    // เปลี่ยนโซนเวลาของสนามตรงนี้ เช่น "Australia/Melbourne", "Asia/Tokyo", "Europe/London"
+    const TRACK_TIMEZONE = "Asia/Bahrain";
+
+    // วาดหน้าปัดนาฬิกา
+    function buildClock(id) {
+      const svg = document.getElementById(id);
+      let html = '<circle class="face" cx="50" cy="50" r="47"/>';
+      for (let i = 0; i < 12; i++) {
+        html += `<line class="tick" x1="50" y1="7" x2="50" y2="14" transform="rotate(${i * 30} 50 50)"/>`;
+      }
+      html += '<line class="hand hour" x1="50" y1="50" x2="50" y2="27"/>';
+      html += '<line class="hand minute" x1="50" y1="50" x2="50" y2="16"/>';
+      html += '<line class="hand second" x1="50" y1="60" x2="50" y2="12"/>';
+      html += '<circle class="pin" cx="50" cy="50" r="4"/>';
+      svg.innerHTML = html;
+    }
+
+    // อัปเดตเข็มและตัวเลข (timeZone ว่าง = เวลาเครื่องของผู้ใช้)
+    function updateClock(clockId, textId, timeZone) {
+      const text = new Date().toLocaleTimeString("en-GB", { timeZone, hourCycle: "h23" });
+      const [h, m, s] = text.split(":").map(Number);
+      const svg = document.getElementById(clockId);
+      const rotate = (cls, deg) =>
+        svg.querySelector(cls).setAttribute("transform", `rotate(${deg} 50 50)`);
+      rotate(".hour", (h % 12) * 30 + m * 0.5);
+      rotate(".minute", m * 6 + s * 0.1);
+      rotate(".second", s * 6);
+      document.getElementById(textId).textContent = text;
+    }
+
+    function tick() {
+      updateClock("trackClock", "trackTime", TRACK_TIMEZONE);
+      updateClock("myClock", "myTime");
+    }
+
+    // กดเมนูแล้วสลับหน้า (เปิดเว็บมาจะเจอหน้านักขับ)
+    function showPage() {
+      const links = [...document.querySelectorAll(".menu a")];
+      const wanted = links.some(a => a.hash === location.hash) ? location.hash : "#drivers";
+      links.forEach(a => a.classList.toggle("active", a.hash === wanted));
+      document.querySelectorAll("main > section").forEach(s => s.hidden = "#" + s.id !== wanted);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    buildClock("trackClock");
+    buildClock("myClock");
+    tick();
+    setInterval(tick, 250);
+  </script>
+  <script src="calendar.js"></script>
+  <script src="driver-links.js"></script>
+    <script src="driver-data.js"></script>
+  <script src="team-data.js"></script>
+  <script>
+    const teamsGrid = document.getElementById("teamsGrid");
+    if (teamsGrid && typeof TEAMS !== "undefined") {
+      teamsGrid.innerHTML = Object.entries(TEAMS).map(([teamId, t]) => {
+        const driversHtml = t.drivers.map(dId => {
+          const drv = DRIVERS[dId];
+          if (!drv) return "";
+          return `
+            <a href="driver.html?id=${dId}" class="team-driver-chip">
+              <img src="${drv.img}" alt="${drv.last}" onerror="this.src=PLACEHOLDER">
+              <span>${drv.first} <strong>${drv.last.toUpperCase()}</strong></span>
+            </a>
+          `;
+        }).join("");
+
+        return `
+          <div class="team-card" style="--team-color: ${t.color}" onclick="location.href='team.html?id=${teamId}'">
+            <div class="team-card-header">
+              <h3 class="team-name">${t.name}</h3>
+              <div class="team-logo-circle">
+                <img src="${t.logo}" alt="${t.name}" onerror="this.style.display='none'">
+              </div>
+            </div>
+            <div class="team-drivers-row" onclick="event.stopPropagation()">
+              ${driversHtml}
+            </div>
+            <div class="team-car-box">
+              <img src="${t.car}" alt="${t.name} Car">
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>

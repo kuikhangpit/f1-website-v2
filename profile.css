@@ -1,0 +1,374 @@
+/* ===== ส่วนเสริมของหน้าโปรไฟล์นักขับ (โหลดต่อจาก style.css) ===== */
+
+/* ---- การ์ดในหน้า index ที่กดได้ ---- */
+.driver-link { display: block; color: inherit; text-decoration: none; }
+.driver-link .driver { transition: transform .2s, box-shadow .2s; }
+.driver-link:hover .driver,
+.driver-link:focus-visible .driver { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }
+
+/* ---- ฟอนต์ชื่อจริง (วางไฟล์ NORTHWELL.OTF ไว้โฟลเดอร์เดียวกับ index.html) ---- */
+@font-face {
+  font-family: 'Northwell';
+  src: url('NORTHWELL.OTF');
+}
+
+/* ---- หน้า driver.html ---- */
+html { scroll-behavior: smooth; }
+.profile-body > .detail-card { scroll-margin-top: 16px; }
+
+.profile-hero {
+  --team-dark: color-mix(in srgb, var(--team, #444), #000 40%);
+  --team-light: color-mix(in srgb, var(--team, #444), #fff 35%);
+  padding: 0; /* กัน section { padding: 48px 0 } ของ style.css */
+  background:
+    radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(100deg, var(--team-dark) 0%, var(--team, #444) 50%, var(--team-light) 100%);
+}
+
+/* คอลัมน์ข้อความ: กึ่งกลาง และเป็นตัวอ้างอิงตำแหน่งแถบขาว */
+.profile-text {
+  position: relative;
+  align-self: stretch;
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* แถบขาวแท่งคู่: อยู่ในแนวเดียวกับข้อความ
+   แท่งบนยืดจากขอบบนลงมาจรดเหนือชื่อ แท่งล่างยืดจากใต้แถวข้อมูลลงไปถึงขอบล่าง */
+.hero-stripe {
+  position: static;
+  transform: none;
+  flex: 1 1 0;
+  min-height: 40px;
+  width: 46px;
+  background: linear-gradient(90deg, #fff 0 55%, transparent 55% 68%, #fff 68% 100%);
+}
+.hero-stripe.top { margin-bottom: 24px; }
+.hero-stripe.bottom { margin-top: 24px; }
+
+.profile-firstname {
+  position: relative;
+  z-index: 3;
+  font-family: 'Northwell', cursive;
+  font-style: normal;
+  font-size: 84px;
+  margin-bottom: -26px; /* ให้ลายมือซ้อนนามสกุลเล็กน้อยเหมือนตัวอย่าง */
+}
+.profile-lastname {
+  font-family: 'F1Black', 'Kanit', sans-serif; /* FORMULA 1 DISPLAY BLACK */
+  font-weight: normal;
+  font-synthesis: none;
+  font-size: clamp(36px, 5vw, 68px);
+}
+
+.profile-meta { justify-content: center; }
+.profile-meta .sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, .45);
+  opacity: 1;
+}
+
+/* รูปนักขับ: ใส่กรอบครอปเหมือนการ์ดหน้าแรก (ไม่เอาเต็มตัว) */
+.profile-img {
+  width: min(62%, 420px);
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* เลขใหญ่ด้านหลังแบบเส้นขอบ */
+.watermark-num {
+  font-size: clamp(260px, 36vw, 540px);
+  color: transparent;
+  -webkit-text-stroke: 18px var(--team-dark);
+  paint-order: stroke fill;
+}
+
+@media (max-width: 760px) {
+  .profile-hero { height: auto; padding: 32px 0 0; }
+  .profile-container { flex-direction: column; }
+  .profile-text { width: 100%; padding: 80px 0 24px; }
+  .profile-visual { width: 100%; height: 320px; }
+  .hero-stripe { flex: 0 0 60px; }
+}
+
+/* ===== ส่วนสถิติ / ประวัติ ===== */
+.sub-nav { position: sticky; top: var(--header-h); z-index: 9; background: var(--bg); }
+.sub-nav-links a { color: var(--muted); font-weight: 400; }
+.sub-nav-links a.active { color: var(--text); font-weight: 600; }
+
+.pf { width: 90%; max-width: 1320px; margin: 0 auto 60px; }
+.pf-section { padding: 70px 0 30px; scroll-margin-top: calc(var(--header-h) + 60px); }
+
+.pf-heading,
+.pf-sub,
+.s-val { font-family: 'F1Black', 'Kanit', sans-serif; font-weight: normal; font-synthesis: none; }
+.pf-heading {
+  font-size: clamp(36px, 5vw, 56px);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 56px;
+  padding-left: 0;
+  border-left: none;
+}
+.pf-sub { font-size: clamp(24px, 3.2vw, 36px); text-transform: uppercase; margin-bottom: 28px; }
+
+.stats-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.stat-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 0;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #3a3a52;
+}
+.stat { display: flex; flex-direction: column; gap: 8px; }
+.s-label { color: var(--muted); font-size: 15px; }
+.s-val { font-size: 32px; line-height: 1.1; }
+
+.career-card { background: #2b2c3a; border-radius: 28px; padding: 48px 60px 56px; }
+.career-card .pf-sub { margin-bottom: 14px; }
+.career-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 0;
+  border-bottom: 1px solid #4a4b5e;
+}
+
+.btn-pill {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.btn-pill:hover { opacity: .8; }
+.btn-solid { background: #fff; color: var(--bg); }
+.btn-outline { border: 2px solid #fff; color: #fff; margin-top: 40px; }
+
+/* แถบแดงเฉียง + ประวัติ */
+.red-bar {
+  height: 30px;
+  margin-bottom: 40px;
+  background:
+    linear-gradient(transparent 36%, rgba(0, 0, 0, .3) 36% 46%, transparent 46%),
+    var(--red);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+}
+.bio-meta { display: flex; flex-wrap: wrap; gap: 24px 100px; margin: 0 0 70px; }
+.bio-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.bio-art {
+  aspect-ratio: 1 / 1;
+  background: repeating-linear-gradient(120deg, #1b1b28 0 90px, #242435 90px 190px);
+}
+.bio-text p { font-size: 20px; line-height: 2; margin-bottom: 1.4em; }
+
+@media (max-width: 900px) {
+  .stats-layout, .bio-layout { grid-template-columns: 1fr; }
+  .career-card { padding: 32px 24px 40px; }
+  .bio-art { aspect-ratio: 16 / 9; }
+  .bio-meta { gap: 24px 48px; }
+}
+
+/* ===== ส่วนคำคมนักขับ (Driver Quote) ===== */
+.bio-quote {
+  margin-top: 64px;
+  padding-top: 24px;
+}
+
+.quote-marks {
+  color: #e10600;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 0.8;
+  margin-bottom: 12px;
+  font-family: sans-serif;
+}
+
+.quote-text {
+  font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
+}
+
+.quote-author {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* =========================================================
+   เลย์เอาต์แบบ Formula1.com สำหรับ ไอแพด และ มือถือ (<= 1024px)
+========================================================= */
+/* =========================================================
+   เลย์เอาต์แบบ Formula1.com สำหรับ ไอแพด และ มือถือ (<= 1024px)
+========================================================= */
+/* =========================================================
+   เลย์เอาต์แบบ Formula1.com สำหรับ ไอแพด และ มือถือ (<= 1024px)
+========================================================= */
+@media (max-width: 1024px) {
+  /* 1. แถบเมนูบนเรียงแถวเดียว */
+  .topbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 16px !important;
+  }
+
+  .clock-box {
+    display: none !important;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  /* 2. พื้นที่ Hero หลัก */
+  .profile-hero {
+    position: relative !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .profile-container {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    text-align: center !important;
+    position: relative !important;
+    padding: 64px 16px 68px 16px !important;
+    min-height: auto !important;
+  }
+
+  /* 3. กล่องรูปภาพ (เปิด overflow: visible เพื่อไม่ให้เลขใหญ่โดนตัด) */
+  .profile-visual {
+    position: relative !important;
+    width: 100% !important;
+    height: 360px !important;
+    overflow: visible !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    margin-bottom: -44px !important; /* ดึงชื่อ Max ซ้อนทับชายเสื้อ */
+    z-index: 2;
+  }
+
+  /* ตัดช่วงล่างของรูปภาพให้จางกลืนกับพื้นหลัง */
+  .profile-img {
+    width: 330px !important;
+    max-width: 85vw !important;
+    height: 360px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    transform: none !important;
+    position: relative;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+  }
+
+  /* 4. ตัวเลขลายน้ำขนาดใหญ่ตรงกลางหลังนักขับ */
+  .watermark-num {
+    display: block !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -45%) !important;
+    font-size: clamp(280px, 70vw, 400px) !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    line-height: 0.8 !important;
+    color: rgba(0, 0, 0, 0.14) !important; /* จางกลืนกับพื้นหลัง */
+    mix-blend-mode: multiply;
+    z-index: 1 !important;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* 5. ข้อความชื่อ นามสกุล และข้อมูลทีม */
+  .profile-text {
+    position: static !important;
+    z-index: 4;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-firstname {
+    font-size: 40px !important;
+    margin-bottom: -6px !important;
+    position: relative;
+    z-index: 4;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  }
+
+  .profile-lastname {
+    font-size: 40px !important;
+    line-height: 1 !important;
+    margin: 4px 0 12px 0 !important;
+    position: relative;
+    z-index: 4;
+  }
+
+  .profile-meta {
+    justify-content: center !important;
+    font-size: 14px !important;
+    gap: 8px !important;
+    position: relative;
+    z-index: 4;
+  }
+
+  /* 6. เส้นแถบสีขาวคู่ด้านบนและด้านล่าง */
+  .hero-stripe.top,
+  .hero-stripe.bottom {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 26px !important;
+    height: 46px !important;
+    background: linear-gradient(to right, #ffffff 42%, transparent 42%, transparent 58%, #ffffff 58%) !important;
+    z-index: 10 !important;
+  }
+
+  .hero-stripe.top {
+    top: 0 !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 75%);
+  }
+
+  .hero-stripe.bottom {
+    bottom: 0 !important;
+    clip-path: polygon(0 0, 100% 25%, 100% 100%, 0 100%);
+  }
+
+  /* 7. จัดเรียงส่วนสถิติและประวัติเป็น 1 คอลัมน์ */
+  .stats-layout,
+  .bio-layout {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+

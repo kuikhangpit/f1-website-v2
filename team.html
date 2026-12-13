@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทีมแข่ง | คุยข้างพิต</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+  <style>
+    .team-hero {
+      background-color: var(--team);
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.45) 100%);
+      background-size: 14px 14px, 100% 100%;
+      padding: 48px 0 40px 0;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-hero-car { max-width: 820px; margin: 0 auto 16px auto; padding: 0 20px; }
+    .team-hero-car img { width: 100%; height: auto; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,0.45)); }
+    .team-banner-row { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; margin: 8px 0 16px 0; }
+    .banner-line { flex: 1; height: 14px; background: #ffffff; position: relative; }
+    .banner-line.left { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+    .banner-line.right { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+    .team-hero-title {
+      font-family: "Formula1DisplayReg", "Kanit", sans-serif;
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 900;
+      font-style: italic;
+      font-synthesis: weight;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+      font-feature-settings: "liga" 1, "dlig" 1, "calt" 1;
+    }
+    .team-hero-drivers { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 18px; font-size: 16px; font-weight: 600; }
+    .team-hero-drivers a { color: #ffffff; text-decoration: none; transition: opacity 0.2s; }
+    .team-hero-drivers a:hover { opacity: 0.75; text-decoration: underline; }
+    .team-hero-logo { height: 36px; display: flex; justify-content: center; align-items: center; }
+    .team-hero-logo img { max-height: 100%; max-width: 140px; object-fit: contain; }
+    .team-drivers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
+    .td-card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #15151e; border-radius: 12px; padding: 20px 24px 0 24px;
+      text-decoration: none; color: #fff; border-left: 5px solid var(--team);
+      overflow: hidden; transition: transform 0.2s, background 0.2s;
+    }
+    .td-card:hover { transform: translateY(-4px); background: #1e1e2b; }
+    .td-num { font-size: 32px; font-weight: 900; font-style: italic; color: var(--team); }
+    .td-name { font-size: 22px; margin: 4px 0; }
+    .td-img { width: 150px; height: 160px; object-fit: cover; object-position: top center; }
+    .team-specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; background: #15151e; padding: 32px; border-radius: 14px; }
+    .spec-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .spec-label { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .spec-val { font-weight: 600; font-size: 16px; text-align: right; }
+    @media (max-width: 768px) {
+      .team-hero-title { white-space: normal; font-size: 28px; }
+      .banner-line { height: 10px; }
+      .team-drivers-grid, .team-specs-grid { grid-template-columns: 1fr; }
+    }
+
+        .pf-heading { line-height: 1.2 !important; margin-bottom: 24px !important; }
+    .bio-text { text-align: left !important; font-family: "Kanit", sans-serif !important; }
+    footer { text-align: left !important; font-family: "Kanit", sans-serif !important; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="menu">
+      <a href="index.html#schedule">ตารางแข่ง 2027</a>
+      <a href="index.html#results">ผลการแข่งขัน</a>
+      <a href="index.html#standings">อันดับคะแนน</a>
+      <a href="index.html#drivers">นักขับ</a>
+      <a href="index.html#teams" class="active">ทีม</a>
+    </nav>
+    <div class="right">
+      <div class="clock-box">
+        <svg class="clock" id="trackClock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div><span class="label">Track Time</span><span class="time" id="trackTime">--:--:--</span></div>
+      </div>
+      <div class="clock-box">
+        <svg class="clock" id="myClock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div><span class="label">My Time</span><span class="time" id="myTime">--:--:--</span></div>
+      </div>
+      <a href="index.html" class="logo"><img src="logo.png" alt="คุยข้างพิต"></a>
+    </div>
+  </header>
+
+  <nav class="sub-nav">
+    <a href="index.html#teams">← ทีมทั้งหมด</a>
+    <div class="sub-nav-links">
+      <a href="#drivers">นักขับประจำทีม</a>
+      <a href="#profile">ข้อมูลทีม</a>
+      <a href="#history">ประวัติทีม</a>
+    </div>
+  </nav>
+
+  <section class="team-hero" id="teamHero">
+    <div class="team-hero-car"><img id="tCar" alt=""></div>
+    <div class="team-banner-row">
+      <div class="banner-line left"></div>
+      <h1 class="team-hero-title" id="tName"></h1>
+      <div class="banner-line right"></div>
+    </div>
+    <div class="team-hero-drivers" id="tHeroDrivers"></div>
+    <div class="team-hero-logo"><img id="tLogo" alt=""></div>
+  </section>
+
+  <div class="pf">
+    <section class="pf-section" id="drivers">
+      <h2 class="pf-heading">Drivers</h2>
+      <div class="team-drivers-grid" id="tDrivers"></div>
+    </section>
+    <section class="pf-section" id="profile">
+      <div class="red-bar"></div>
+      <h2 class="pf-heading">Team Profile</h2>
+      <div class="team-specs-grid" id="tSpecs"></div>
+    </section>
+    <section class="pf-section" id="history">
+      <div class="red-bar"></div>
+      <h2 class="pf-heading">Team History</h2>
+      <div class="bio-text" id="tBio"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>เว็บไซต์นี้เป็นเว็บไซต์ที่ไม่เป็นทางการ และไม่มีส่วนเกี่ยวข้องกับ Formula 1®, Formula One Management หรือ Formula One World Championship™ ทั้งสิ้น เครื่องหมายการค้า F1®, FORMULA 1®, FORMULA ONE® และโลโก้ที่เกี่ยวข้องทั้งหมด เป็นเครื่องหมายการค้าของบริษัท Formula One Licensing B.V.</p>
+    <p>สื่อทั้งหมด (รูปภาพ เสียง และวิดีโอ) ของนักแข่ง ทีมแข่ง และรายการแข่งขัน เป็นทรัพย์สินของเจ้าของสิทธิ์นั้นๆ และนำมาใช้เพื่อวัตถุประสงค์ในการให้ข้อมูลเท่านั้น</p>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0;">
+    <p>This website is unofficial and not affiliated with Formula 1®, Formula One Management, or the Formula One World Championship™. F1®, FORMULA 1®, FORMULA ONE®, and related logos are trademarks of Formula One Licensing B.V.</p>
+    <p>All media (images, audio, video) of drivers, teams, and events are the property of their respective owners. Used for informational purposes only.</p>
+  </footer>
+
+    <script src="driver-data.js"></script>
+  <script src="team-data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const id = new URLSearchParams(location.search).get("id");
+    const t = TEAMS[id];
+
+    if (!t) {
+      document.body.innerHTML = '<p style="padding:40px">ไม่พบข้อมูลทีม <a href="index.html#teams" style="color:#e10600">กลับหน้าทีมทั้งหมด</a></p>';
+    } else {
+      document.title = `${t.name} | คุยข้างพิต`;
+      document.body.style.setProperty("--team", t.color);
+
+      $("tName").textContent = t.name;
+      $("tLogo").src = t.logo;
+      $("tCar").src = t.car;
+
+      $("tHeroDrivers").innerHTML = t.drivers.map(dId => {
+        const drv = DRIVERS[dId];
+        return drv ? `<a href="driver.html?id=${dId}">${drv.first} ${drv.last}</a>` : "";
+      }).join("");
+
+      $("tDrivers").innerHTML = t.drivers.map(dId => {
+        const drv = DRIVERS[dId];
+        if (!drv) return "";
+        return `
+          <a href="driver.html?id=${dId}" class="td-card">
+            <div>
+              <div class="td-num">${drv.number}</div>
+              <div class="td-name">${drv.first} <strong>${drv.last}</strong></div>
+              <div style="font-size:13px; opacity:0.7;">${drv.nation}</div>
+            </div>
+            <img class="td-img" src="${drv.img}" alt="${drv.last}" onerror="this.src=PLACEHOLDER">
+          </a>
+        `;
+      }).join("");
+
+      const specs = [
+        ["ชื่อเต็มทีม", t.fullName],
+        ["ฐานบัญชาการ", t.base],
+        ["หัวหน้าทีม (Team Principal)", t.chief],
+        ["หัวหน้าฝ่ายเทคนิค (Technical Chief)", t.techChief],
+        ["แชสซี (Chassis)", t.chassis],
+        ["ขุมพลัง (Power Unit)", t.powerUnit],
+        ["เข้าร่วม F1 ครั้งแรก", t.firstEntry],
+        ["แชมป์โลกประเภททีมผู้สร้าง", `${t.titles} สมัย`]
+      ];
+
+      $("tSpecs").innerHTML = specs.map(([label, val]) => `
+        <div class="spec-item">
+          <span class="spec-label">${label}</span>
+          <span class="spec-val">${val}</span>
+        </div>
+      `).join("");
+
+      $("tBio").innerHTML = t.bio.map(p => `<p>${p}</p>`).join("");
+
+      const navLinks = [...document.querySelectorAll(".sub-nav-links a")];
+      const setActive = hash => navLinks.forEach(a => a.classList.toggle("active", a.hash === hash));
+      setActive("#drivers");
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) setActive("#" + e.target.id);
+      }), { rootMargin: "-40% 0px -55% 0px" });
+      document.querySelectorAll(".pf-section").forEach(s => io.observe(s));
+    }
+  </script>
+
+  <script>
+    const TRACK_TIMEZONE = "Asia/Bahrain";
+
+    function buildClock(id) {
+      const svg = document.getElementById(id);
+      let html = '<circle class="face" cx="50" cy="50" r="47"/>';
+      for (let i = 0; i < 12; i++) {
+        html += `<line class="tick" x1="50" y1="7" x2="50" y2="14" transform="rotate(${i * 30} 50 50)"/>`;
+      }
+      html += '<line class="hand hour" x1="50" y1="50" x2="50" y2="27"/>';
+      html += '<line class="hand minute" x1="50" y1="50" x2="50" y2="16"/>';
+      html += '<line class="hand second" x1="50" y1="60" x2="50" y2="12"/>';
+      html += '<circle class="pin" cx="50" cy="50" r="4"/>';
+      svg.innerHTML = html;
+    }
+
+    function updateClock(clockId, textId, timeZone) {
+      const text = new Date().toLocaleTimeString("en-GB", { timeZone, hourCycle: "h23" });
+      const [h, m, s] = text.split(":").map(Number);
+      const svg = document.getElementById(clockId);
+      const rotate = (cls, deg) =>
+        svg.querySelector(cls).setAttribute("transform", `rotate(${deg} 50 50)`);
+      rotate(".hour", (h % 12) * 30 + m * 0.5);
+      rotate(".minute", m * 6 + s * 0.1);
+      rotate(".second", s * 6);
+      document.getElementById(textId).textContent = text;
+    }
+
+    function tick() {
+      updateClock("trackClock", "trackTime", TRACK_TIMEZONE);
+      updateClock("myClock", "myTime");
+    }
+
+    buildClock("trackClock");
+    buildClock("myClock");
+    tick();
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>
