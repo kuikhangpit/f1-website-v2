@@ -81,13 +81,25 @@ html { scroll-behavior: smooth; }
   object-position: top;
 }
 
-/* เลขใหญ่ด้านหลังแบบเส้นขอบ */
 .watermark-num {
-  font-size: clamp(260px, 36vw, 540px);
-  color: transparent;
-  -webkit-text-stroke: 18px var(--team-dark);
-  paint-order: stroke fill;
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  width: 550px !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  opacity: 0.25 !important;
+  display: block !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  pointer-events: none !important;
 }
+
+
 
 @media (max-width: 760px) {
   .profile-hero { height: auto; padding: 32px 0 0; }
@@ -259,18 +271,58 @@ html { scroll-behavior: smooth; }
     min-height: auto !important;
   }
 
-  /* 3. กล่องรูปภาพ (เปิด overflow: visible เพื่อไม่ให้เลขใหญ่โดนตัด) */
-  .profile-visual {
-    position: relative !important;
-    width: 100% !important;
-    height: 360px !important;
-    overflow: visible !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: flex-start !important;
-    margin-bottom: -44px !important; /* ดึงชื่อ Max ซ้อนทับชายเสื้อ */
-    z-index: 2;
-  }
+/* กล่องคุมพื้นที่ฝั่งขวา */
+.profile-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* เลเยอร์ล่าง: รูปตัวเลขสีขาว (.svg) ขนาดใหญ่เต็มกรอบ */
+.watermark-num {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  width: 550px !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  opacity: 0.25 !important;
+  display: block !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+  pointer-events: none !important;
+}
+
+/* เลเยอร์บน: รูปนักขับครึ่งตัว */
+.profile-img {
+  position: relative;
+  z-index: 2;
+  width: min(62%, 420px);
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .profile-hero { height: auto; padding: 32px 0 0; }
+  .profile-container { flex-direction: column; }
+  .profile-text { width: 100%; padding: 80px 0 24px; }
+  .profile-visual { width: 100%; height: 320px; }
+  .hero-stripe { flex: 0 0 60px; }
+}
+
 
   /* ตัดช่วงล่างของรูปภาพให้จางกลืนกับพื้นหลัง */
   .profile-img {
@@ -372,3 +424,79 @@ html { scroll-behavior: smooth; }
   }
 }
 
+/* กล่องคุมพื้นที่ฝั่งขวา */
+.profile-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* เลเยอร์ล่าง: รูปตัวเลขขนาดยักษ์เต็มกรอบเหมือนต้นฉบับ */
+.watermark-num {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  transform: scale(1.15); /* ขยายให้ใหญ่เต็มความสูงแบนเนอร์เหมือนรูปเดิม */
+  opacity: 0.25; /* ปรับความจางให้ดูเป็นสีแดงเข้มกลืนกับพื้นหลัง */
+  
+  /* ล็อกไม่ให้คลุมดำ ลากรูป หรือคลิกโดน */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* เลเยอร์บน: รูปนักขับครึ่งตัววางชิดขอบล่างเหมือนต้นฉบับ */
+.profile-img {
+  position: relative;
+  z-index: 2;
+  width: min(62%, 420px);
+  height: 94%;
+  object-fit: cover;
+  object-position: top center;
+
+  /* ล็อกไม่ให้คลุมดำ ลากรูป หรือคลิกโดน */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.watermark-num { filter: brightness(0); }
+
+/* ===== ปรับหน้าโปรไฟล์ให้ใกล้เคียงต้นแบบ (จอคอม) ===== */
+@media (min-width: 1025px) {
+
+  /* 1) เลข: เปลี่ยนเป็นเงาเข้มกว่าสีทีม ใหญ่ขึ้น */
+  .watermark-num {
+    filter: brightness(0);        /* ขาว → ดำ แล้วใช้ความจางให้กลายเป็นสีทีมเข้ม */
+    opacity: .3 !important;       /* ยิ่งมากยิ่งเข้ม */
+    width: 680px !important;      /* ขนาดเลข */
+    right: 4% !important;         /* ตำแหน่งแนวนอน */
+  }
+
+  /* 2) แท่งขาวปลายตัดเฉียง */
+  .hero-stripe.top    { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
+  .hero-stripe.bottom { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); }
+
+    /* 3) ลายจุดเต็มความกว้างแบนเนอร์ ไล่จากจางไปเข้มทางขวา */
+  .profile-hero { position: relative; }
+  .profile-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(rgba(255, 255, 255, .3) 1.2px, transparent 1.7px) 0 0 / 6px 6px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+  }
+  .profile-container { position: relative; z-index: 1; }
+}
