@@ -1,0 +1,112 @@
+/* ===== รองรับมือถือ/แท็บเล็ต — โหลดเป็นไฟล์สุดท้ายในทุกหน้า ===== */
+html { -webkit-text-size-adjust: 100%; }
+img, video, iframe { max-width: 100%; }
+body { overflow-x: hidden; }
+
+/* ---------- แท็บเล็ต + มือถือ (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  /* แสดง Track Time / My Time เป็นตัวเลขอย่างเดียว (ซ่อนนาฬิกาเข็ม) — ลบบล็อกนี้ถ้าอยากซ่อนเหมือนเดิม */
+  .clock-box { display: flex !important; gap: 0; }
+  .clock-box .clock { display: none; }
+  .right { gap: 14px; }
+
+  .topbar { gap: 6px 12px !important; }
+  .menu { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { white-space: nowrap; padding: 8px 10px; }
+
+  .race-info { font-size: 12px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* แถบรอง (หน้านักขับ/ทีม) ให้ติดใต้แถบเมนูพอดี */
+  .sub-nav { top: var(--topbar-h, var(--header-h)) !important; padding: 10px 4%; gap: 12px; }
+  .sub-nav-links { gap: 16px; }
+  .sub-nav a { white-space: nowrap; }
+  .pf-section, section { scroll-margin-top: calc(var(--topbar-h, var(--header-h)) + 56px); }
+
+  /* hero ของหน้านักขับสูงตามเนื้อหา */
+  .profile-hero { height: auto !important; }
+
+  main { padding: 0 16px; }
+  section { padding: 32px 0; }
+  .pf { width: 92%; }
+  .pf-section { padding: 44px 0 20px; }
+  .pf-heading { margin-bottom: 32px; }
+
+  /* ตารางกว้างเลื่อนซ้าย-ขวาได้ */
+  #standings, #results { overflow-x: auto; }
+  #standings table, #results table { min-width: 460px; white-space: nowrap; }
+
+  .stat-group { gap: 20px 12px; }
+  .team-specs-grid { padding: 22px !important; }
+}
+
+/* ---------- มือถือ (<= 640px) ---------- */
+@media (max-width: 640px) {
+  .topbar { padding: 8px 12px !important; }
+  .right { width: auto; flex: 1; justify-content: space-between; margin-left: 0; gap: 8px; }
+  .clock-box .label { font-size: 10px; }
+  .clock-box .time { font-size: 13px; width: 5.4em; }
+  .logo img { height: 28px; }
+
+  h1 { font-size: clamp(26px, 8vw, 38px); }
+  h2 { font-size: 22px; }
+  .sub { font-size: 16px; }
+
+  /* การ์ดนักขับหน้าแรก */
+  .drivers { gap: 16px; }
+  .driver { min-height: 230px; padding: 16px; }
+  .driver h3 { font-size: 20px; }
+  .number { font-size: 30px; margin-top: 8px; }
+  .nation { left: 16px; bottom: 12px; }
+  .portrait { right: 4%; width: 46%; }
+
+  /* การ์ดทีมหน้าแรก */
+  .team-card { padding: 18px 16px 12px; }
+  .team-name { font-size: 18px; }
+
+  /* hero หน้านักขับ */
+  .profile-container { padding: 48px 12px 56px !important; }
+  .profile-visual { height: 300px !important; }
+  .profile-img { width: 280px !important; height: 300px !important; }
+  .watermark-num { width: min(92vw, 380px) !important; height: 100% !important; }
+  .profile-firstname { font-size: 52px !important; }
+  .profile-lastname { font-size: clamp(26px, 9vw, 40px) !important; }
+  .profile-meta { flex-wrap: wrap; font-size: 13px !important; }
+
+  /* สถิติ / ประวัติ */
+  .s-val { font-size: 24px; }
+  .career-card { padding: 26px 18px 32px; border-radius: 20px; }
+  .career-row { padding: 18px 0; }
+  .bio-text p { font-size: 17px; line-height: 1.85; }
+  .bio-meta { gap: 18px 36px; margin-bottom: 40px; }
+  .btn-pill { padding: 12px 26px; }
+  .quote-text { font-size: clamp(20px, 6vw, 28px); }
+
+  /* หน้าทีม */
+  .team-hero { padding: 28px 0 24px !important; }
+  .team-hero-car { padding: 0 8px; }
+  .team-hero-drivers { flex-wrap: wrap; gap: 8px 18px !important; font-size: 14px !important; padding: 0 12px; }
+  .team-hero-title { font-size: 22px !important; }
+  .td-card { padding: 16px 16px 0 !important; }
+  .td-name { font-size: 18px !important; }
+  .td-img { width: 120px !important; height: 130px !important; }
+  .spec-item { flex-direction: column; align-items: flex-start !important; gap: 4px; }
+  .spec-val { text-align: left !important; }
+
+  /* ท้ายเว็บ */
+  footer { padding: 24px 16px; font-size: 12px; line-height: 1.6; }
+  .feedback-btn { display: block; text-align: center; }
+
+  /* ป๊อปอัปแจ้งเตือน */
+  #devNotice .box { padding: 24px 18px; }
+  #devNotice h2 { font-size: 19px; }
+  #devNotice p { font-size: 15px; }
+  #devNotice button { width: 100%; }
+}
+
+/* ---------- จอเล็กมาก (<= 380px) ---------- */
+@media (max-width: 380px) {
+  .menu a { padding: 8px 8px; font-size: 12px; }
+  .clock-box .time { font-size: 12px; }
+  .profile-img { width: 240px !important; }
+}
