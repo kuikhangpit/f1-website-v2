@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ทีมแข่ง | คุยข้างพิต</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="mobile.css">
   <style>
     .team-hero {
       background-color: var(--team);
@@ -27,7 +28,7 @@
     .banner-line.left { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
     .banner-line.right { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
     .team-hero-title {
-      font-family: "Formula1DisplayReg", "Kanit", sans-serif;
+      font-family: "Formula1DisplayRegular", "Kanit", sans-serif;
       font-size: clamp(26px, 4vw, 46px);
       font-weight: 900;
       font-style: italic;
@@ -78,6 +79,10 @@
       <a href="index.html#schedule">ตารางแข่ง 2027</a>
       <a href="index.html#results">ผลการแข่งขัน</a>
       <a href="index.html#standings">อันดับคะแนน</a>
+      <a href="index.html#highlights">ไฮไลท์ 2026</a>
+      <a href="index.html#guide">คู่มือ F1</a>
+      <a href="index.html#history">ประวัติศาสตร์ F1</a>
+      <a href="index.html#telemetry">Telemetry</a>
       <a href="index.html#drivers">นักขับ</a>
       <a href="index.html#teams" class="active">ทีม</a>
     </nav>
@@ -245,5 +250,6 @@
     setInterval(tick, 250);
   </script>
   <script src="notice.js"></script>
+  <script src="mobile.js"></script>
 </body>
 </html>

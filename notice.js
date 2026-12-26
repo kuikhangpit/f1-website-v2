@@ -44,7 +44,7 @@
       <h2>⚠️ เว็บอยู่ในระหว่างพัฒนา</h2>
       <p>เว็บนี้ยังอยู่ในระหว่างการพัฒนา อาจมีข้อผิดพลาดเล็กน้อย
          หากพบปัญหา หรืออยากแนะนำ ติชม แจ้งได้ที่ปุ่ม <strong>“แจ้งปัญหา / ติชม”</strong>
-         ท้ายสุดของเว็บ ซึ่งมีให้ทุกหน้า</p>
+         ท้ายสุดของเว็บ ซึ่งมีให้ทุกหน้า เเละการล็อคอินผ่าน Facebook ยังไม่เปิดใช้งานในขณะนี้</p>
       <p class="en"><strong>This website is under development</strong> and may contain minor errors.
          Suggestions, feedback and bug reports are welcome via the <strong>“Feedback”</strong> button
          at the bottom of every page.</p>

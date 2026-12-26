@@ -18,7 +18,7 @@ const TEAMS = {
     chief: "Toto Wolff",
     techChief: "James Allison",
     chassis: "W17",
-    powerUnit: "Mercedes",
+    powerUnit: "Mercedes AMG F1 M17",
     firstEntry: 1970,
     titles: 8,
     bio: [
@@ -35,10 +35,10 @@ const TEAMS = {
     car: CAR_IMG("ferrari"),
     logo: TEAM_LOGO("ferrari"),
     base: "Maranello, Italy",
-    chief: "Fred Vasseur",
+    chief: "Benedetto Vigna (interim)",
     techChief: "Loïc Serra",
     chassis: "SF-26",
-    powerUnit: "Ferrari",
+    powerUnit: "Ferrari 067 / 6",
     firstEntry: 1950,
     titles: 16,
     bio: [
@@ -58,7 +58,7 @@ const TEAMS = {
     chief: "Laurent Mekies",
     techChief: "Pierre Waché",
     chassis: "RB22",
-    powerUnit: "Red Bull Ford",
+    powerUnit: "Red Bull Ford DM01",
     firstEntry: 2005,
     titles: 6,
     bio: [
@@ -78,7 +78,7 @@ const TEAMS = {
     chief: "Andrea Stella",
     techChief: "Peter Prodromou",
     chassis: "MCL40",
-    powerUnit: "Mercedes",
+    powerUnit: "Mercedes AMG F1 M17",
     firstEntry: 1966,
     titles: 9,
     bio: [
@@ -98,7 +98,7 @@ const TEAMS = {
     chief: "Adrian Newey",
     techChief: "Enrico Cardile",
     chassis: "AMR26",
-    powerUnit: "Honda",
+    powerUnit: "Honda RA626H",
     firstEntry: 2018,
     titles: 0,
     bio: [
@@ -118,7 +118,7 @@ const TEAMS = {
     chief: "Steve Nielsen",
     techChief: "David Sanchez",
     chassis: "A526",
-    powerUnit: "Mercedes",
+    powerUnit: "Mercedes AMG F1 M17",
     firstEntry: 1986,
     titles: 2,
     bio: [
@@ -138,7 +138,7 @@ const TEAMS = {
     chief: "James Vowles",
     techChief: "Pat Fry",
     chassis: "FW48",
-    powerUnit: "Mercedes",
+    powerUnit: "Mercedes AMG F1 M17",
     firstEntry: 1978,
     titles: 9,
     bio: [
@@ -158,7 +158,7 @@ const TEAMS = {
     chief: "Alan Permane",
     techChief: "Dan Fallows",
     chassis: "VCARB 03",
-    powerUnit: "Red Bull Ford",
+    powerUnit: "Red Bull Ford DM01",
     firstEntry: 1985,
     titles: 0,
     bio: [
@@ -178,7 +178,7 @@ const TEAMS = {
     chief: "Ayao Komatsu",
     techChief: "Andrea De Zordo",
     chassis: "VF-26",
-    powerUnit: "Ferrari",
+    powerUnit: "Ferrari 067 / 6",
     firstEntry: 2016,
     titles: 0,
     bio: [
@@ -198,7 +198,7 @@ const TEAMS = {
     chief: "Mattia Binotto",
     techChief: "James Key",
     chassis: "R26",
-    powerUnit: "Audi",
+    powerUnit: "Audi AFR 26 Hybrid",
     firstEntry: 2026,
     titles: 0,
     bio: [
@@ -218,7 +218,7 @@ const TEAMS = {
     chief: "Marcin Budkowski",
     techChief: "Nick Chester",
     chassis: "CAD26",
-    powerUnit: "Ferrari",
+    powerUnit: "Ferrari 067 / 6",
     firstEntry: 2026,
     titles: 0,
     bio: [
